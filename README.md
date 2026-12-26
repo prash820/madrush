@@ -1,29 +1,44 @@
-# Madrush
+<p align="center">
+  <img src="assets/banner.svg" alt="MADRUSH — give it a brand, it runs the marketing" width="880">
+</p>
 
-A growth and performance-marketing operating system for any brand, run by a solo founder, an agency or an enterprise team.
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.8+-0B0B0C?style=flat-square" alt="Python 3.8+">
+  <img src="https://img.shields.io/badge/interface-MCP_·_skill-0B0B0C?style=flat-square" alt="MCP and skill">
+  <img src="https://img.shields.io/badge/runtime_deps-none-0B0B0C?style=flat-square" alt="No runtime dependencies">
+  <img src="https://img.shields.io/badge/licence-source--available-FFE600?style=flat-square&labelColor=0B0B0C" alt="Source-available">
+</p>
 
-One YAML config file per brand. A Python engine makes every number and every decision: break-even, caps, what to scale, what to pause, what needs sign-off. No guessing, no model doing the arithmetic. It ships two ways:
+<p align="center"><b>A growth and performance-marketing operating system for any brand.</b><br>
+One YAML config per brand. A Python engine behind every number and every decision.</p>
 
-- a Claude desktop extension (a local MCP server), and
-- a skill (the method Claude follows: gates, the growth ladder, routines, reports).
+---
 
-## Why it exists
+## The idea
 
-Marketing tools either show you dashboards and leave the judgement to you, or they make decisions you cannot see inside. Madrush does the opposite: every call is a plain function with a number behind it, and the rules that protect the money (break-even, the daily cap, change control) are fixed and testable. You can read exactly why it said scale, pause or wait.
+Marketing tools either hand you a dashboard and leave the judgement to you, or they decide things you cannot see inside. Madrush does neither. Every call is a plain function with a number behind it, and the rules that protect the money (break-even, the daily cap, change control) are fixed and testable. You can read exactly why it said **scale**, **pause** or **wait**.
 
-## How it works
+It ships two ways:
 
-- **One brand file.** Economics, caps, audiences, growth stage and setup all live in one YAML file per brand.
-- **One engine.** `source/bundle/server/pmos.py` computes break-even, caps, lights (scale / pause / hold per ad set), change control, pacing, the growth stage and the plan.
-- **One server.** `source/bundle/server/main.py` is a hand-written JSON-RPC MCP server (stdio, or HTTP with `--http`). Python 3.8+, no third-party runtime dependency (PyYAML is vendored).
-- **One method, three sizes.** The brand file decides whether a brand is run solo, by an agency, or by an enterprise team with units and roles. There is no mode switch.
+- a **Claude desktop extension** — a local MCP server that does every calculation on your machine, and
+- a **skill** — the method Claude follows: the gates, the growth ladder, the routines, the reports.
+
+## What it does
+
+| | |
+|---|---|
+| **One brand file** | Economics, caps, audiences, growth stage and setup live in one YAML file per brand. |
+| **Break-even, honestly** | Per-product break-even, cancelled orders folded in. A scale line is never above its own break-even. |
+| **Lights** | Scale / pause / hold per ad set, with the store (not the ad platform) counting sales. |
+| **Change control** | A raise above 20%, a second change inside 72 hours, or going over the cap is blocked or sent for sign-off. |
+| **One method, three sizes** | The brand file decides: solo founder, agency, or enterprise team with units and roles. No mode switch. |
+| **The growth ladder** | Foundation → Proof → Audience → Convert → Scale, each with its own gate. |
 
 ## Layout
 
 ```
 source/bundle/                extension source (source of truth for the engine and playbook)
-  manifest.json               mcpb manifest, Python server
-  server/main.py              MCP server: tools, resources, prompts
+  server/main.py              MCP server: tools, resources, prompts (stdio, or HTTP with --http)
   server/pmos.py              the engine
   server/lib/yaml/            vendored PyYAML (MIT, see THIRD_PARTY.md)
   server/checks/              hygiene checks
@@ -32,35 +47,41 @@ source/bundle/                extension source (source of truth for the engine a
   server/examples/            three fictional brands (DTC, lead-gen, enterprise)
 source/skill/perf-marketing-os/  the skill (the method for Claude)
 source/tests/                 engine tests and MCP end-to-end tests
-source/AGENCY-SETUP.md        install guide
 docs/DEVELOPMENT.md           how to work on the engine and server
-scripts/                      build and optional add-on fetch
+scripts/                      build and the optional add-on fetch
 ```
 
-## Run the tests
+## Quick start
 
-```
+```bash
+# Run the tests
 pip install pyyaml mcp                 # tests only; the server itself needs nothing
 PYTHONPATH=source/bundle/server/lib python3 source/tests/test_pmos.py
-python3 source/tests/test_server.py    # needs the mcp package
+python3 source/tests/test_server.py
+
+# Build the extension (.mcpb) into dist/
+scripts/build.sh
 ```
 
-## Build the extension
+Then see **[source/AGENCY-SETUP.md](source/AGENCY-SETUP.md)** to install it in the Claude desktop app and onboard a first brand.
 
-```
-scripts/build.sh                       # runs tests, syncs the skill, packs the .mcpb into dist/
-```
+<details>
+<summary><b>Marketing skills add-on (optional)</b></summary>
 
-## Marketing skills add-on (optional)
+<br>
 
-Beyond ad buying (email, SMS, SEO, CRO, copy, content, social, launches, pricing), Madrush can serve a library of marketing playbooks through its `skills` and `skill` tools. That library is third-party and is **not** included here. To add it:
+Beyond ad buying (email, SMS, SEO, CRO, copy, content, social, launches, pricing) Madrush can serve a library of marketing playbooks through its `skills` and `skill` tools. That library is third-party (MIT, [Corey Haines](https://github.com/coreyhaines31/marketingskills)) and is **not** committed here. Add it with:
 
-```
+```bash
 scripts/fetch-skills.sh
 ```
 
-See [THIRD_PARTY.md](THIRD_PARTY.md). The engine's money decisions never depend on it.
+The engine's money decisions never depend on it. See **[THIRD_PARTY.md](THIRD_PARTY.md)**.
+
+</details>
 
 ## Licence
 
-Source-available. Copyright (c) 2026 StoryClicks Inc. All rights reserved. See [LICENSE](LICENSE).
+Source-available. Copyright &copy; 2026 StoryClicks Inc. All rights reserved. See **[LICENSE](LICENSE)**.
+
+<p align="center"><sub>Ink · Rush · Paper — black, grey, and one yellow block.</sub></p>

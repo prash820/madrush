@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" role="img" aria-label="MADRUSH — give it a brand, it runs the marketing">
+  <rect width="1200" height="380" fill="#0B0B0C"/>
+  <rect x="14" y="14" width="1172" height="352" fill="none" stroke="#26282A" stroke-width="2"/>
+
+  <!-- eyebrow -->
+  <text x="48" y="74" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="18" letter-spacing="6" fill="#F6F6F4" opacity="0.82">PERFORMANCE MARKETING OS</text>
+  <text x="1152" y="74" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace" font-size="15" letter-spacing="3" fill="#85888C">LOCAL MCP · SKILL</text>
+
+  <!-- wordmark: Archivo Expanded Black, all caps, stretched wide with textLength -->
+  <text x="46" y="214" font-family="'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="150" fill="#F6F6F4" textLength="982" lengthAdjust="spacingAndGlyphs">MADRUSH</text>
+
+  <!-- the one yellow block: tagline in Ink on Rush -->
+  <rect x="48" y="256" width="774" height="66" fill="#FFE600"/>
+  <text x="74" y="300" font-family="'Archivo','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="30" fill="#0B0B0C" textLength="700" lengthAdjust="spacingAndGlyphs">Give it a brand. It runs the marketing.</text>
+</svg>
