@@ -1,0 +1,193 @@
+# Brand config template (v2). Copy to brands/<slug>.yaml and fill every field.
+# Rules: unknown = null with "# TODO". Never guess prices, costs or rates.
+# Run `python scripts/pmos.py validate brands/<slug>.yaml` after every edit. Errors block all commands.
+
+brand:
+  name: ""
+  slug: ""
+  site: ""
+  category: ""
+  positioning: ""
+  currency: INR
+  timezone: Asia/Kolkata          # account/store timezone; all days are counted in this zone
+  visual:
+    colors: { bg: null, ink: null, accent: null }
+    fonts: { heading: null, body: null }
+
+business_model: ecommerce         # ecommerce | lead_gen | app | local_service | subscription
+
+economics:
+  tax_included_in_price: true
+  tax_rate: 0.18                  # 0 if prices are ex-tax
+  target_margin_after_ads: 0.20   # sets default scale line = break-even x (1 - this)
+  ecommerce:
+    products:                     # one line per product or bundle; share_of_sales sums to 1
+      - { name: "", price: null, unit_cost_all_in: null, share_of_sales: 1.0 }   # unit cost = making + packaging (+ shipping if not below)
+    avg_units_per_order: 1.0
+    avg_discount_rate: null       # average fraction off list price across orders
+    shipping_cost_per_order: null # only if NOT inside unit_cost_all_in
+    return_rate: null             # fraction of delivered orders refunded
+    return_cost_per_order: null   # reverse shipping + handling per return
+    returned_goods_writeoff_rate: null   # fraction of returned/RTO goods that cannot be resold
+    payment:
+      gateway_fee_rate: null      # e.g. 0.02 on prepaid orders
+      cod_share: null             # fraction of orders that are COD (0 if no COD)
+      cod_fee_per_order: null
+      rto_rate: null              # fraction of COD orders returned to origin. REQUIRED if cod_share > 0
+      rto_cost_per_order: null    # forward + reverse shipping lost on an RTO
+    payback_basis: first_order    # first_order (safe) | ltv (needs cash to wait)
+    repeat_orders_in_window: null # extra orders per new customer within the payback window, if ltv
+  lead_gen:
+    value_per_customer: null      # gross profit from one closed customer
+    lead_to_customer_rate: null
+    qualified_rate: null
+    days_to_close: null
+  app:
+    ltv_per_install: null         # gross profit per install over the payback window
+    install_to_paid_rate: null
+  local_service:
+    value_per_booking: null
+    enquiry_to_booking_rate: null
+  subscription:
+    monthly_gross_profit: null
+    expected_months: null
+    trial_to_paid_rate: null
+
+guardrails:
+  daily_cap: null                 # REQUIRED. Hard ceiling across all ad platforms
+  monthly_budget: null
+  target_cpa: null                # optional owner-set scale line; must be below break-even
+  max_single_charge: null         # card/bank per-charge limit
+  platform_overspend: { meta: 0.75, google: 1.0 }
+  kill_rules:
+    min_ctr: 0.01
+    min_impressions_for_ctr: 2000
+    max_frequency: 3.0
+    days_no_sale_escalate: 3
+
+decision:                         # defaults shown; change only with a reason in notes
+  scale_confidence: 0.70
+  pause_confidence: 0.85
+  min_results_to_scale: 3
+  max_test_spend_multiple: 3.0
+  hold_multiple: 1.5
+  scale_step_max: 0.20
+  min_hours_between_budget_changes: 72
+  min_budget_share: 0.05
+  learning_events_per_week: 50
+
+measurement:
+  source_of_truth: store          # REQUIRED. store | crm | app_backend
+  attribution_window: 7d_click_1d_view
+  attribution_lag_days: 2         # recent days held back from decisions
+  judge_window_days: 7
+  tracking_status: unknown        # set by reconcile: ok | degraded | broken | unknown
+  last_reconciled: null           # YYYY-MM-DD; older than 7 days = unknown
+  reconcile_tolerance: 0.25
+  max_no_referrer_share: 0.5
+
+exclusions:
+  customer_names: []
+  emails: []
+  email_domains: []               # e.g. the brand's own domain
+  order_tags: []                  # e.g. test, internal, replacement
+  statuses: [cancelled, canceled, voided, test, refunded]
+  zero_value_orders: true
+  count_unit: orders              # orders | units | leads | bookings | installs
+
+people:
+  owner: ""                       # REQUIRED
+  marketer: ""                    # same name as owner, or empty = solo: requests are approved on the spot
+  # team:                         # optional, for a team. Once listed, only these people can change this brand.
+  #   - { name: "", role: marketer, units: [] }   # role: owner | approver | marketer | analyst; units [] = all
+  contacts:                       # who to call in an incident
+    billing: null
+    site: null
+    ad_platform_rep: null
+approvals:
+  self_approval: null             # null = only when one person is owner and marketer. true/false to force it.
+  request_valid_days: 7           # an approval lapses after this many days
+  marketer_decides_alone:
+    - Pause, hold or scale using the traffic lights
+    - Write and launch new ads inside the creative rules
+    - Move budget between ad sets inside the cap budget
+    - Daily status and weekly report
+  owner_must_approve:             # change_type values in change.csv are matched against these lines
+    - price, offer or discount
+    - budget above cap budget
+    - turning off any email or whatsapp flow
+    - new channel or billing change
+    - site or theme publish
+
+stack:
+  ads:
+    meta: { ad_account_id: null, business_id: null, pixel_or_dataset_id: null, catalog_id: null }
+    google: { customer_id: null }
+  store: { platform: null, handle: null }     # shopify | woocommerce | custom | none
+  checkout: { provider: null, hides_checkout_events: false }
+  crm_or_email: { platform: null }
+  analytics: []
+  reviews: { platform: null }
+  creative_tools: []
+
+setup:                            # filled by record_connection as each source is connected and read back
+  recheck_days: 30                # a connected source is read again after this many days
+  connections: {}                 # required: ads, sales. optional: checkout, email, analytics, reviews, social, creative
+
+funnel:
+  tofu: { audiences: [], channels: [], watch: { cost_per_visit_max: null, ctr_min: 0.01 } }
+  mofu: { actions: [], watch: { add_to_cart_rate_min: null } }
+  bofu: { actions: [], watch: { cost_per_result_max: null } }
+  conversion_paths: []
+
+offers:
+  active: []                      # - { name: "", rule: "", start: YYYY-MM-DD, end: YYYY-MM-DD }  expired = Gate 0 error
+  rules: []
+
+growth:
+  operating_mode: solo            # solo (founder runs it) | agency (team runs it for a client)
+  capital_tier: lean              # lean (AI-first, barter) | growth | funded (produced content)
+  monthly_marketing_budget: null  # everything: content, creators, ads, tools, site work
+  stage_override: null            # G1..G5 if the owner places the brand; facts must catch up
+  budget_split: {}                # optional per-stage override, e.g. G4: { paid_retargeting: 40, ... } (percent)
+  thresholds: {}                  # override growth exit thresholds (see pmos.py DEFAULT_GROWTH_THRESHOLDS)
+  facts:                          # refresh weekly; null = not measured
+    as_of: null
+    cro_score: null               # or pass --audit to stage
+    reviews_count: null
+    content_bank_with_rights: null  # or pass --creators to stage
+    creator_posts: null
+    warm_pool_size: null          # 75% video viewers + engagers + visitors (dedupe estimate)
+    orders_last_30d: null
+    retargeting_mer_14d: null
+    prospecting_mer_14d: null
+
+creators:
+  default_deal: barter            # barter | paid
+  rights_months_default: 3
+  rights_warning_days: 7
+  tiers: { nano: "1k-10k", micro: "10k-100k", mid: "100k-500k" }
+
+creative:
+  angles:                         # single-line propositions. One per creative. Proof must exist.
+    - { line: "", proof: "", best_for: retargeting }   # best_for: prospecting | retargeting | both
+  angles_to_test: []
+  winning_formats: []
+  banned_claims: []
+  no_rights: []
+  product_accuracy_rules: []
+  weekly_new_ads: 2
+
+compliance:
+  country: IN
+  special_ad_category: none       # none | credit | housing | employment | social_issues
+  regulated_claims: []            # health, finance, beauty results, etc.
+
+notes: []
+
+# units:                          # optional. Split a brand into markets, product lines or channels.
+#   - id: india-meta              # each unit inherits everything above and overrides only what differs
+#     name: India · Meta
+#     market: IN
+#     channel: meta
+#     guardrails: { daily_cap: null }   # REQUIRED per unit; unit caps cannot add up to more than the brand cap

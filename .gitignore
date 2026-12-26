@@ -1,0 +1,30 @@
+# ---- Private: client data, our own working context, infra. Never commit. ----
+CLAUDE.md
+CHAT-LOG.md
+DEPLOY.md
+deploy.sh
+backup.sh
+build.sh
+ops/
+inputs/
+backtests/
+pages/
+dist/
+source/private/
+
+# ---- Third-party add-on, fetched not vendored (see THIRD_PARTY.md) ----
+source/bundle/server/library/marketingskills/
+
+# ---- Build / runtime junk ----
+__pycache__/
+*.pyc
+*.pyo
+*.mcpb
+*.skill
+.venv/
+venv/
+env/
+.env
+*.key
+*.pem
+.DS_Store

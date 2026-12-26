@@ -1,0 +1,150 @@
+
+brand:
+  name: Broken App
+  slug: broken-app
+  site: broken.example
+  category: App-first social commerce
+  positioning: null
+  currency: INR
+  timezone: Asia/Kolkata
+  visual:
+    colors:
+      bg: null
+      ink: null
+      accent: null
+    fonts:
+      heading: null
+      body: null
+business_model: app
+economics:
+  tax_included_in_price: true
+  tax_rate: 0.18
+  target_margin_after_ads: 0.2
+  app:
+    ltv_per_install: null
+    install_to_paid_rate: null
+guardrails:
+  daily_cap: null
+  monthly_budget: null
+  target_cpa: null
+  max_single_charge: null
+  platform_overspend:
+    meta: 0.75
+    google: 1.0
+  kill_rules:
+    min_ctr: 0.01
+    min_impressions_for_ctr: 2000
+    max_frequency: 3.0
+    days_no_sale_escalate: 3
+decision:
+  scale_confidence: 0.7
+  pause_confidence: 0.85
+  min_results_to_scale: 3
+  max_test_spend_multiple: 3.0
+  hold_multiple: 1.5
+  scale_step_max: 0.2
+  min_hours_between_budget_changes: 72
+  min_budget_share: 0.05
+  learning_events_per_week: 50
+measurement:
+  source_of_truth: app_backend
+  attribution_window: 7d_click_1d_view
+  attribution_lag_days: 2
+  judge_window_days: 7
+  tracking_status: unknown
+  last_reconciled: null
+  reconcile_tolerance: 0.25
+  max_no_referrer_share: 0.5
+exclusions:
+  customer_names: []
+  emails: []
+  email_domains: []
+  order_tags: []
+  statuses:
+  - cancelled
+  - canceled
+  - voided
+  - test
+  - refunded
+  zero_value_orders: true
+  count_unit: installs
+people:
+  owner: null
+  marketer: Marketer
+  contacts:
+    billing: null
+    site: null
+    ad_platform_rep: null
+approvals:
+  marketer_decides_alone:
+  - Pause, hold or scale using the traffic lights
+  - Write and launch new ads inside the creative rules
+  - Move budget between ad sets inside the cap budget
+  - Daily status and weekly report
+  owner_must_approve:
+  - price, offer or discount
+  - budget above cap budget
+  - turning off any email or whatsapp flow
+  - new channel or billing change
+  - site or theme publish
+stack:
+  ads:
+    meta:
+      ad_account_id: null
+      business_id: null
+      pixel_or_dataset_id: null
+      catalog_id: null
+    google:
+      customer_id: null
+  store:
+    platform: none
+    handle: null
+  checkout:
+    provider: in_app
+    hides_checkout_events: false
+  crm_or_email:
+    platform: whatsapp
+  analytics: []
+  reviews:
+    platform: null
+  creative_tools: []
+funnel:
+  tofu:
+    audiences: []
+    channels:
+    - meta
+    - organic_content
+    watch:
+      cost_per_visit_max: null
+      ctr_min: 0.01
+  mofu:
+    actions:
+    - Landing page to app install
+    watch:
+      add_to_cart_rate_min: null
+  bofu:
+    actions:
+    - In-app purchase at exclusive lower price
+    watch:
+      cost_per_result_max: null
+  conversion_paths:
+  - app_install_primary
+  - whatsapp_backup
+  - landing_page_backup
+offers:
+  active: []
+  rules:
+  - Lowest price is in the app only
+creative:
+  angles_to_test: []
+  winning_formats: []
+  banned_claims: []
+  no_rights: []
+  product_accuracy_rules: []
+  weekly_new_ads: 2
+compliance:
+  country: IN
+  special_ad_category: none
+  regulated_claims: []
+notes:
+- test fixture that must fail Gate 0

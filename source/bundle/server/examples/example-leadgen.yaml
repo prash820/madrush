@@ -1,0 +1,177 @@
+# EXAMPLE ONLY. Fictional brand with made-up numbers. Copy to brands/<slug>.yaml and replace everything.
+brand:
+  name: Bright Dental Clinics (example)
+  slug: bright-dental
+  site: brightdental.example
+  category: Dental clinics
+  positioning: Painless implants with fixed pricing
+  currency: INR
+  timezone: Asia/Kolkata
+  visual:
+    colors:
+      bg: null
+      ink: null
+      accent: null
+    fonts:
+      heading: null
+      body: null
+business_model: lead_gen
+economics:
+  tax_included_in_price: true
+  tax_rate: 0
+  target_margin_after_ads: 0.2
+  lead_gen:
+    value_per_customer: 25000
+    lead_to_customer_rate: 0.12
+    qualified_rate: 0.5
+    days_to_close: 14
+guardrails:
+  daily_cap: 3000
+  monthly_budget: 80000
+  target_cpa: null
+  max_single_charge: null
+  platform_overspend:
+    meta: 0.75
+    google: 1.0
+  kill_rules:
+    min_ctr: 0.01
+    min_impressions_for_ctr: 2000
+    max_frequency: 3.0
+    days_no_sale_escalate: 3
+decision:
+  scale_confidence: 0.7
+  pause_confidence: 0.85
+  min_results_to_scale: 3
+  max_test_spend_multiple: 3.0
+  hold_multiple: 1.5
+  scale_step_max: 0.2
+  min_hours_between_budget_changes: 72
+  min_budget_share: 0.05
+  learning_events_per_week: 50
+measurement:
+  source_of_truth: crm
+  attribution_window: 7d_click_1d_view
+  attribution_lag_days: 2
+  judge_window_days: 7
+  tracking_status: unknown
+  last_reconciled: null
+  reconcile_tolerance: 0.25
+  max_no_referrer_share: 0.5
+exclusions:
+  customer_names:
+  - Test Lead
+  emails: []
+  email_domains: []
+  order_tags: []
+  statuses:
+  - cancelled
+  - canceled
+  - voided
+  - test
+  - refunded
+  zero_value_orders: true
+  count_unit: leads
+people:
+  owner: Clinic owner
+  marketer: Agency lead
+  contacts:
+    billing: null
+    site: null
+    ad_platform_rep: null
+approvals:
+  marketer_decides_alone:
+  - Pause, hold or scale using the traffic lights
+  - Write and launch new ads inside the creative rules
+  - Move budget between ad sets inside the cap budget
+  - Daily status and weekly report
+  owner_must_approve:
+  - price, offer or discount
+  - budget above cap budget
+  - turning off any email or whatsapp flow
+  - new channel or billing change
+  - site or theme publish
+stack:
+  ads:
+    meta:
+      ad_account_id: act_EXAMPLE2
+      business_id: null
+      pixel_or_dataset_id: null
+      catalog_id: null
+    google:
+      customer_id: null
+  store:
+    platform: none
+    handle: null
+  checkout:
+    provider: null
+    hides_checkout_events: false
+  crm_or_email:
+    platform: hubspot
+  analytics: []
+  reviews:
+    platform: null
+  creative_tools: []
+funnel:
+  tofu:
+    audiences: []
+    channels: []
+    watch:
+      cost_per_visit_max: null
+      ctr_min: 0.01
+  mofu:
+    actions: []
+    watch:
+      add_to_cart_rate_min: null
+  bofu:
+    actions: []
+    watch:
+      cost_per_result_max: null
+  conversion_paths: []
+offers:
+  active: []
+  rules: []
+growth:
+  operating_mode: agency
+  capital_tier: growth
+  monthly_marketing_budget: 80000
+  stage_override: null
+  budget_split: {}
+  thresholds: {}
+  facts:
+    as_of: null
+    cro_score: null
+    reviews_count: null
+    content_bank_with_rights: null
+    creator_posts: null
+    warm_pool_size: null
+    orders_last_30d: null
+    retargeting_mer_14d: null
+    prospecting_mer_14d: null
+creators:
+  default_deal: barter
+  rights_months_default: 3
+  rights_warning_days: 7
+  tiers:
+    nano: 1k-10k
+    micro: 10k-100k
+    mid: 100k-500k
+creative:
+  angles:
+  - line: Fixed price, written before treatment
+    proof: Price list
+    best_for: both
+  angles_to_test: []
+  winning_formats: []
+  banned_claims:
+  - 100% painless
+  - guaranteed results
+  no_rights: []
+  product_accuracy_rules: []
+  weekly_new_ads: 2
+compliance:
+  country: IN
+  special_ad_category: none
+  regulated_claims:
+  - health
+notes:
+- Fictional example. Health claims need extra review (compliance.md).

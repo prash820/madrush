@@ -1,0 +1,4 @@
+Copyright (c) 2026 StoryClicks Inc. All rights reserved.
+Licensed to the named agency for internal use with its own clients. No redistribution or resale without written permission.
+
+Bundled: PyYAML (server/lib/yaml), MIT License, see server/lib/yaml/LICENSE.

@@ -1,0 +1,271 @@
+{
+  "manifest_version": "0.3",
+  "name": "perf-marketing-os",
+  "display_name": "Performance Marketing OS",
+  "version": "4.6.0",
+  "description": "Growth and performance-marketing hygiene system for any brand, from a solo founder to an enterprise team. Gated decisions, break-even math, tracking reconciliation, hygiene audits, creator ad-rights tracking, units, approval requests and a G1-G5 growth ladder. Plus 41 marketing skills beyond ads: email, SMS, SEO, site conversion, copy, content, pricing, launches. Runs locally.",
+  "long_description": "Performance Marketing OS gives agencies and founders one method for every brand: a brand file per client, a growth ladder (Foundation, Proof, Audience, Convert, Scale), statistical scale or pause calls, change control on budgets, a 100+ item hygiene audit including mobile CRO, and creator ad-rights tracking. All data stays in a folder on this computer. It also carries 41 marketing playbooks for work beyond ad buying, from Marketing Skills by Corey Haines (MIT licence, see server/library/marketingskills/NOTICE.md).",
+  "author": {
+    "name": "StoryClicks Inc."
+  },
+  "license": "Proprietary",
+  "icon": "icon.png",
+  "keywords": [
+    "marketing",
+    "performance marketing",
+    "meta ads",
+    "agency",
+    "growth",
+    "cro",
+    "d2c",
+    "email marketing",
+    "seo",
+    "content"
+  ],
+  "server": {
+    "type": "python",
+    "entry_point": "server/main.py",
+    "mcp_config": {
+      "command": "python3",
+      "args": [
+        "-I",
+        "-B",
+        "${__dirname}/server/main.py"
+      ],
+      "env": {
+        "PMOS_HOME": "${user_config.workspace}",
+        "PMOS_USER": "${user_config.user_name}"
+      },
+      "platform_overrides": {
+        "win32": {
+          "command": "python"
+        }
+      }
+    }
+  },
+  "user_config": {
+    "workspace": {
+      "type": "directory",
+      "title": "Workspace folder",
+      "description": "Where brand files, data exports, audits and logs are kept. One folder for all brands. For a team, choose a shared folder (Drive, Dropbox, OneDrive or SharePoint) so everyone works on the same files.",
+      "required": true,
+      "default": "${DOCUMENTS}/PerformanceMarketingOS"
+    },
+    "user_name": {
+      "type": "string",
+      "title": "Your name",
+      "description": "Written on every change, request and approval. Must match your name in a brand's people list. A solo founder can leave it empty.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.8.0 <4"
+    }
+  },
+  "tools": [
+    {
+      "name": "projects",
+      "description": "List the projects in this workspace, or create one. One project holds one client: its brands, data, approvals and history, apart from every other client."
+    },
+    {
+      "name": "list_brands",
+      "description": "List every brand in the workspace with Gate 0, stage, break-even, tracking freshness and what needs attention (agency portfolio view)."
+    },
+    {
+      "name": "create_brand",
+      "description": "Create a new brand file from the template (or from a fictional example to study). Then fill it with update_brand using the owner's real numbers."
+    },
+    {
+      "name": "setup_status",
+      "description": "Setup checklist: required and optional connections for a brand, their status and the next step. Call on first use."
+    },
+    {
+      "name": "record_connection",
+      "description": "Record a setup step as connected (read back through its connector), manual (exported by hand) or skipped (optional steps only)."
+    },
+    {
+      "name": "missing_inputs",
+      "description": "Numbers the brand file still needs, as questions with options. Marks what can be read from the connected store and what only the owner knows."
+    },
+    {
+      "name": "get_brand",
+      "description": "Read a brand's config file (YAML)."
+    },
+    {
+      "name": "update_brand",
+      "description": "Set fields in a brand file by dotted path, e.g. {\"economics.tax_rate\": 0.18, \"guardrails.daily_cap\": 5000}. Saves a backup, then re-runs Gate 0. Only real numbers from the owner."
+    },
+    {
+      "name": "validate",
+      "description": "Gate 0: check the brand config. Errors block every other tool."
+    },
+    {
+      "name": "econ",
+      "description": "Break-even cost per result, break-even ROAS/MER, traffic-light lines, safe daily budget, and every assumption made."
+    },
+    {
+      "name": "reconcile",
+      "description": "Gate 2: clean store/CRM orders with the brand's exclusions, compute MER, compare with platform purchases, set tracking status (saved to the brand file by default). Order fields: order_id, created_at, customer, email, tags, status, total, units, utm_source, referrer_source, is_first_order."
+    },
+    {
+      "name": "lights",
+      "description": "Decide per ad set: SCALE / KEEP / HOLD / PAUSE / WAIT with confidence ranges, gates and flags. Prefer daily rows: name, date, spend, results, revenue, impressions, clicks, frequency. Takes a platform (meta or google) and store orders, which confirm or overrule a pause or scale when tracking is degraded."
+    },
+    {
+      "name": "ads",
+      "description": "Creatives inside ad sets: graduate proven winners into their own ad set with iterations; keep, undertested, retire or kill the rest."
+    },
+    {
+      "name": "feedback",
+      "description": "Tell the makers what worked, what was wrong, or what is missing. No brand names or numbers."
+    },
+    {
+      "name": "share_run",
+      "description": "Share what Performance Marketing OS advised, to improve the rules. Only records when the operator has turned run sharing on; no brand, client, id or number."
+    },
+    {
+      "name": "skills",
+      "description": "List the marketing skills on offer beyond ad buying: email, SMS, SEO, site conversion, copy, content, social, pricing, launches, creators, research."
+    },
+    {
+      "name": "skill",
+      "description": "Load one marketing skill by name and follow it. Ad money calls stay with the engine tools."
+    },
+    {
+      "name": "learn",
+      "description": "Judge past decisions against what happened after them and draw lessons for the owner once there are enough calls of one kind."
+    },
+    {
+      "name": "test_check",
+      "description": "Before a split test: can it tell the arms apart at this budget and length?"
+    },
+    {
+      "name": "client_update",
+      "description": "A plain page for the client from the decision log: what was done, what is waiting, the lines we work to."
+    },
+    {
+      "name": "due",
+      "description": "What is due today for one brand or every brand: daily decisions, weekly reconcile and audit, connections to read again, approvals waiting."
+    },
+    {
+      "name": "change_check",
+      "description": "Change control for budget edits before they are made: PASS / BLOCK / NEEDS_OWNER / APPROVED, plus decision-log lines."
+    },
+    {
+      "name": "pacing",
+      "description": "Daily cap breaches and month projection. Fields: date, platform, spend."
+    },
+    {
+      "name": "audit_template",
+      "description": "Hygiene checklist for this brand's model and stack (CRO, tracking, billing, creators, compliance...). Optional frequency filter."
+    },
+    {
+      "name": "audit",
+      "description": "Gate 1: score hygiene results by area; any failing or unanswered blocker fails. Results: [{id, status: pass|fail|na, evidence}]. Merges with the last saved audit by default."
+    },
+    {
+      "name": "creators",
+      "description": "Creator program and ad rights: cost per 75% viewer, rights status, BLOCKER when an ad runs without valid rights, who to rebook. Fields: creator, handle, tier, deal, fee, product_cost, shipping_cost, post_date, views, views_75, ad_rights, rights_start, rights_end, in_ads."
+    },
+    {
+      "name": "stage",
+      "description": "Growth ladder G1-G5 from facts plus the last saved audit and creators: unmet exit criteria, next actions, budget plan."
+    },
+    {
+      "name": "plan",
+      "description": "Monthly budget split by stage and capital tier, paid capped by the daily cap, conversion spend held until the foundation is proven."
+    },
+    {
+      "name": "log_decision",
+      "description": "Append one line to the brand's decision log."
+    },
+    {
+      "name": "read_log",
+      "description": "Read the last lines of the brand's decision log."
+    },
+    {
+      "name": "request_approval",
+      "description": "Ask for an owner-only action. Approved on the spot for a solo owner; otherwise waits for a second person."
+    },
+    {
+      "name": "decide_request",
+      "description": "Approve or reject a pending request (owner or approver only)."
+    },
+    {
+      "name": "list_requests",
+      "description": "Approval requests for a brand with who asked, who decided and when they expire."
+    }
+  ],
+  "prompts": [
+    {
+      "name": "setup",
+      "description": "First-run setup: connect the required sources, then the optional ones.",
+      "arguments": [
+        "brand_name"
+      ],
+      "text": "Set up Performance Marketing OS ${arguments.brand_name}. Call setup_status first and follow pmos://playbook/setup, one step at a time, required steps first."
+    },
+    {
+      "name": "onboard_brand",
+      "description": "Guided onboarding for a new brand (solo founder or agency client).",
+      "arguments": [
+        "brand_name"
+      ],
+      "text": "Onboard the brand '${arguments.brand_name}' with Performance Marketing OS. Read pmos://playbook/onboarding and follow it step by step: ask who runs it and the capital tier, collect real numbers (never estimate), create_brand, update_brand until validate passes, run econ, audit_template then audit with evidence from live data, reconcile if ads have run, creators if creators have posted, then stage. Finish with the 14-day plan with owners."
+    },
+    {
+      "name": "scheduled_check",
+      "description": "The prompt to put on a schedule: finds what is due across brands and runs it.",
+      "arguments": [],
+      "text": "Scheduled run for Performance Marketing OS. Read pmos://playbook/schedule. Call due. For each brand with something due, read the ad account and the store through their connectors (read only), then run the due tools. Do not change any ad, budget or store setting. Finish with one short status per brand."
+    },
+    {
+      "name": "daily_check",
+      "description": "Daily status for one brand.",
+      "arguments": [
+        "slug"
+      ],
+      "text": "Run the daily check for brand '${arguments.slug}' per pmos://playbook/rhythm: incidents first, pacing, lights on daily rows from the ad account, change_check before any budget edit, log_decision for every change. Reply with the 5-line daily status."
+    },
+    {
+      "name": "weekly_review",
+      "description": "Weekly review and report for one brand.",
+      "arguments": [
+        "slug"
+      ],
+      "text": "Run the weekly review for brand '${arguments.slug}' per pmos://playbook/rhythm: reconcile last 7 days, creators, weekly hygiene checks then audit, refresh growth facts with update_brand, stage, then write the weekly report from the template."
+    },
+    {
+      "name": "diagnose_stage",
+      "description": "Where is this brand on the growth ladder and what is the next fix?",
+      "arguments": [
+        "slug"
+      ],
+      "text": "For brand '${arguments.slug}', run validate, then stage. Explain the first unmet exit criterion, why it blocks growth (pmos://playbook/growth-playbook), and the 3 next actions with owners and the number each should move."
+    },
+    {
+      "name": "evaluate_campaign",
+      "description": "Judge one campaign's results against past cases from other brands.",
+      "arguments": [
+        "slug",
+        "campaign"
+      ],
+      "text": "Evaluate the campaign '${arguments.campaign}' for brand '${arguments.slug}'. Read pmos://playbook/evaluation and follow its procedure. Compare against pmos://playbook/reference-values and the closest case in pmos://playbook/case-library. Take break-even from econ and tracking status from reconcile; scale and pause calls come from lights, not from a reference value. Reply with the seven output fields. Say so when the closest case is a weak match."
+    },
+    {
+      "name": "portfolio_review",
+      "description": "Agency view across all brands.",
+      "arguments": [],
+      "text": "Call list_brands. For every brand that needs attention, say what and who should fix it today. Then name the brand with the biggest open risk (failed gate, broken tracking, rights blocker) and propose the first step."
+    }
+  ],
+  "tools_generated": false,
+  "prompts_generated": false
+}

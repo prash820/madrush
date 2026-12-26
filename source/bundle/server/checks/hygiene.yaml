@@ -1,0 +1,141 @@
+# Hygiene checklist. Machine-read by `pmos.py audit-template` and `pmos.py audit`.
+# severity: blocker (no decisions until fixed) | high | medium | low
+# frequency: onboarding | daily | weekly | monthly
+# models: limit to business models (omit = all). requires: meta | google | shopify | cod | email | checkout_hidden | catalog
+checks:
+  # ---------------- Access and security
+  - { id: ACC-01, area: access, severity: blocker, frequency: onboarding, check: "Owner holds admin on the Business Manager / ad account; no single outsider is the only admin", how: "Business settings > People", fix: "Add owner as admin; keep agency/marketer on employee or partner access" }
+  - { id: ACC-02, area: access, severity: high, frequency: monthly, check: "2FA on for every admin of ad accounts, store and email platform", how: "Security centre in each tool", fix: "Enforce 2FA for the business" }
+  - { id: ACC-03, area: access, severity: medium, frequency: monthly, check: "No ex-staff or unknown users on ad accounts, store, analytics", how: "List users in each tool", fix: "Remove; log removal" }
+  - { id: ACC-04, area: access, severity: high, frequency: onboarding, check: "Backup admin exists on Facebook Page and Instagram", how: "Page settings > access", fix: "Add a second admin the owner controls" }
+  - { id: ACC-05, area: access, severity: medium, frequency: onboarding, check: "Assets (pixel, catalog, page, ad account) owned by the brand's Business Manager, not an agency's", how: "Business settings > Data sources / Accounts", fix: "Transfer ownership to the brand" , requires: meta }
+
+  # ---------------- Billing
+  - { id: BIL-01, area: billing, severity: blocker, frequency: daily, check: "Ad account active, not disabled or restricted", how: "Account overview / ads_get_ad_accounts status", fix: "Follow incident playbook: account disabled" }
+  - { id: BIL-02, area: billing, severity: blocker, frequency: weekly, check: "Primary and backup payment method on file and valid", how: "Billing settings", fix: "Add backup card or prepaid funds" }
+  - { id: BIL-03, area: billing, severity: high, frequency: onboarding, check: "Billing threshold below the card's per-charge limit", how: "Compare threshold to guardrails.max_single_charge", fix: "Lower threshold or switch to prepaid" }
+  - { id: BIL-04, area: billing, severity: medium, frequency: monthly, check: "Tax details (GSTIN/VAT) on ad invoices are correct", how: "Billing > business info", fix: "Update tax info to claim input credit" }
+  - { id: BIL-05, area: billing, severity: high, frequency: onboarding, check: "Account spending limit set at or below the monthly budget", how: "Billing > account spending limit", fix: "Set limit = monthly_budget" }
+
+  # ---------------- Tracking
+  - { id: TRK-01, area: tracking, severity: blocker, frequency: weekly, check: "Reconcile run in the last 7 days and tracking_status is ok or degraded (not broken/unknown)", how: "pmos.py reconcile", fix: "Run reconcile; fix tracking per measurement.md" }
+  - { id: TRK-02, area: tracking, severity: blocker, frequency: onboarding, check: "Purchase / Lead / Install event fires exactly once per conversion with correct value and currency", how: "Test order + Events Manager test events", fix: "Fix duplicate or missing event", requires: meta }
+  - { id: TRK-03, area: tracking, severity: high, frequency: onboarding, check: "Server-side events (Conversions API) on with deduplication event_id", how: "Events Manager > dataset > overview", fix: "Enable CAPI via platform integration", requires: meta }
+  - { id: TRK-04, area: tracking, severity: high, frequency: monthly, check: "Event match quality is Good or better for the optimisation event", how: "ads_get_dataset_quality", fix: "Pass email/phone hashes, fbp/fbc", requires: meta }
+  - { id: TRK-05, area: tracking, severity: high, frequency: onboarding, check: "Domain verified and conversion events configured for the domain", how: "Business settings > Brand safety > Domains", fix: "Verify via DNS or meta tag", requires: meta }
+  - { id: TRK-06, area: tracking, severity: high, frequency: weekly, check: "Every live ad URL carries UTMs per naming standard", how: "Export ads, scan URL params", fix: "Add url_tags at ad level" }
+  - { id: TRK-07, area: tracking, severity: high, frequency: monthly, check: "Under 50% of orders/leads arrive with no referrer or UTM", how: "pmos.py reconcile no_referrer_share", fix: "Fix redirects stripping UTMs; checkout must preserve params" }
+  - { id: TRK-08, area: tracking, severity: high, frequency: onboarding, check: "Third-party checkout: know which funnel events fire; abandoned-checkout data pulled from provider", how: "Test checkout with pixel helper", fix: "Install provider's pixel/CAPI integration; mark hides_checkout_events", requires: checkout_hidden }
+  - { id: TRK-09, area: tracking, severity: medium, frequency: onboarding, check: "Google Ads conversion tracking + enhanced conversions on", how: "Google Ads > Goals", fix: "Set up via store integration", requires: google }
+  - { id: TRK-10, area: tracking, severity: medium, frequency: onboarding, check: "Consent banner does not block all tags by default where not legally required", how: "Load site in incognito, check tags", fix: "Configure consent mode properly" }
+  - { id: TRK-11, area: tracking, severity: high, frequency: onboarding, check: "Leads land in CRM with source and campaign; closed deals sent back as offline conversions", how: "Submit test lead; check CRM", fix: "Connect CRM; set up offline conversions", models: [lead_gen, local_service] }
+  - { id: TRK-12, area: tracking, severity: high, frequency: onboarding, check: "Mobile measurement partner / SDK events (install, signup, purchase) verified", how: "SDK debug view", fix: "Fix SDK event mapping", models: [app] }
+  - { id: TRK-13, area: tracking, severity: medium, frequency: onboarding, check: "Session recordings / heatmaps installed on key pages", how: "Clarity or similar dashboard", fix: "Install Clarity" }
+
+  # ---------------- Data rules
+  - { id: DAT-01, area: data, severity: blocker, frequency: onboarding, check: "Brand config passes pmos.py validate with no errors", how: "pmos.py validate", fix: "Fill missing numbers with the owner" }
+  - { id: DAT-02, area: data, severity: high, frequency: weekly, check: "Test, internal, cancelled and zero-value orders excluded before every report", how: "reconcile excluded list", fix: "Add names/tags/emails to exclusions" }
+  - { id: DAT-03, area: data, severity: high, frequency: monthly, check: "Unit cost, fees, return and RTO rates in config refreshed from last month's actuals", how: "Compare config to finance/courier reports", fix: "Update economics block" }
+  - { id: DAT-04, area: data, severity: medium, frequency: onboarding, check: "Ad account, store and reports use the same timezone and currency", how: "Account settings", fix: "Note offset in config; convert in reports" }
+  - { id: DAT-05, area: data, severity: medium, frequency: weekly, check: "Decision log has a line for every budget, status or creative change", how: "Compare log to activity log", fix: "Backfill from ads_account_get_activity_logs" }
+
+  # ---------------- Account structure
+  - { id: STR-01, area: structure, severity: high, frequency: weekly, check: "Every ad set gets at least 5% of spend or is merged", how: "pmos.py lights STARVED flag", fix: "Consolidate" }
+  - { id: STR-02, area: structure, severity: medium, frequency: weekly, check: "Ad sets near the weekly learning threshold, or optimising one step higher", how: "pmos.py lights LEARNING flag", fix: "Consolidate or change optimisation event" }
+  - { id: STR-03, area: structure, severity: medium, frequency: weekly, check: "Naming follows the standard for campaigns, ad sets, ads", how: "Scan names against naming.md", fix: "Rename" }
+  - { id: STR-04, area: structure, severity: medium, frequency: weekly, check: "No two live ad sets target the same audience with the same goal", how: "Audience overlap tool", fix: "Merge overlapping ad sets" }
+  - { id: STR-05, area: structure, severity: low, frequency: monthly, check: "Paused and dead campaigns archived; nothing old reactivated without checks", how: "Filter paused > 30 days", fix: "Archive" }
+  - { id: STR-06, area: structure, severity: high, frequency: daily, check: "No budget change broke the 20% step or 72-hour rule without owner sign-off", how: "pmos.py change on each edit", fix: "Revert and re-apply in steps" }
+
+  # ---------------- Spend
+  - { id: SPD-01, area: spend, severity: blocker, frequency: daily, check: "Sum of daily budgets at or below the cap budget from pmos.py cap", how: "pmos.py cap vs live budgets", fix: "Cut budgets the same hour" }
+  - { id: SPD-02, area: spend, severity: high, frequency: daily, check: "No day above the hard daily cap in the last 7 days", how: "pmos.py pacing", fix: "Lower budgets; check for duplicated campaigns" }
+  - { id: SPD-03, area: spend, severity: medium, frequency: weekly, check: "Month projection within 10% of monthly budget", how: "pmos.py pacing", fix: "Adjust budgets" }
+
+  # ---------------- Audiences
+  - { id: AUD-01, area: audiences, severity: high, frequency: weekly, check: "Recent buyers excluded from prospecting campaigns", how: "Ad set audience exclusions", fix: "Add purchaser custom audience exclusion", models: [ecommerce, subscription] }
+  - { id: AUD-02, area: audiences, severity: medium, frequency: monthly, check: "Customer list uploaded and refreshed for exclusions and lookalikes", how: "Custom audiences last updated", fix: "Refresh monthly" }
+  - { id: AUD-03, area: audiences, severity: medium, frequency: weekly, check: "Retargeting audiences sized above ~1,000 and frequency under cap", how: "Audience size + frequency", fix: "Widen window or merge" }
+  - { id: AUD-04, area: audiences, severity: medium, frequency: onboarding, check: "Geography limited to where the brand can deliver / serve", how: "Ad set locations vs serviceable pincodes", fix: "Exclude unserviceable regions" }
+
+  # ---------------- Creative
+  - { id: CRE-01, area: creative, severity: blocker, frequency: weekly, check: "No live ad uses an asset in creative.no_rights or without confirmed usage rights", how: "Match ad media names to no_rights list", fix: "Pause ad immediately" }
+  - { id: CRE-02, area: creative, severity: high, frequency: weekly, check: "No live ad makes a claim in banned_claims or a claim the brand cannot prove", how: "Read every live ad's copy and overlay text", fix: "Pause and rewrite" }
+  - { id: CRE-03, area: creative, severity: high, frequency: weekly, check: "Product in every ad matches real product (logo, colour, details) incl. AI-generated images", how: "Compare to product_accuracy_rules and real photos", fix: "Regenerate or replace" }
+  - { id: CRE-04, area: creative, severity: medium, frequency: weekly, check: "Weekly new ads launched as per creative.weekly_new_ads", how: "Ads created in last 7 days", fix: "Brief new ads" }
+  - { id: CRE-05, area: creative, severity: medium, frequency: weekly, check: "No ad with frequency over cap or CTR under floor still running", how: "pmos.py lights flags", fix: "Retire or refresh" }
+  - { id: CRE-06, area: creative, severity: medium, frequency: onboarding, check: "Each key ad exists in 4:5 and 9:16 with safe zones respected", how: "Ad preview per placement", fix: "Export missing ratios" }
+  - { id: CRE-07, area: creative, severity: low, frequency: weekly, check: "Ad comments moderated; hidden spam and answered questions within 24h", how: "Page inbox / comments", fix: "Assign daily moderation" }
+
+  # ---------------- Offers and pricing
+  - { id: OFR-01, area: offers, severity: blocker, frequency: daily, check: "No ad, banner or landing page shows an expired offer", how: "Compare live ads and site banners to offers.active end dates", fix: "Remove from ads, site and config" }
+  - { id: OFR-02, area: offers, severity: high, frequency: weekly, check: "Price and offer in ads match the site exactly, incl. conditions", how: "Click each live ad", fix: "Fix ad or site" }
+  - { id: OFR-03, area: offers, severity: high, frequency: onboarding, check: "Every offer's conditions written in config offers.rules and in ad copy", how: "Read ad copy", fix: "Spell out the condition (e.g. 'with every 2-pair order')" }
+  - { id: OFR-04, area: offers, severity: medium, frequency: monthly, check: "Break-even re-run with current average discount", how: "pmos.py econ", fix: "Update avg_discount_rate" }
+
+  # ---------------- Landing page and site
+  - { id: LND-01, area: site, severity: blocker, frequency: daily, check: "Every live ad's landing page loads (200) and the CTA works on mobile", how: "Open each ad URL on a phone", fix: "Pause ad until fixed" }
+  - { id: LND-02, area: site, severity: high, frequency: weekly, check: "Mobile page loads fast (LCP under ~2.5s on 4G)", how: "PageSpeed Insights mobile", fix: "Compress hero media; lazy-load" }
+  - { id: LND-03, area: site, severity: high, frequency: weekly, check: "Primary action (buy / book / submit / install) visible without scrolling on mobile", how: "Phone screenshot", fix: "Sticky CTA" }
+  - { id: LND-04, area: site, severity: medium, frequency: monthly, check: "Reviews / proof visible near the primary action", how: "Phone screenshot", fix: "Add review widget near CTA" }
+  - { id: LND-05, area: site, severity: medium, frequency: onboarding, check: "Contact, returns, shipping and privacy pages exist and are linked", how: "Footer", fix: "Add pages (also needed for ad policy)" }
+  - { id: LND-06, area: site, severity: high, frequency: onboarding, check: "Site changes go to a draft copy first and need owner approval to publish", how: "Process check", fix: "Adopt duplicate-and-draft rule" }
+
+  # ---------------- Inventory and operations
+  - { id: OPS-01, area: operations, severity: blocker, frequency: daily, check: "No ad drives to a product or size that is out of stock", how: "Inventory by variant vs ad products", fix: "Pause ad or swap product", models: [ecommerce] }
+  - { id: OPS-02, area: operations, severity: high, frequency: daily, check: "Unfulfilled paid orders older than SLA are zero", how: "Orders by fulfilment status", fix: "Ship or contact customer", models: [ecommerce, subscription] }
+  - { id: OPS-03, area: operations, severity: high, frequency: weekly, check: "COD orders confirmed (call/WhatsApp) before dispatch", how: "COD confirmation rate", fix: "Add COD confirmation flow", requires: cod }
+  - { id: OPS-04, area: operations, severity: high, frequency: daily, check: "Leads contacted within 5 minutes in working hours", how: "CRM first-response time", fix: "Auto-assign + alert", models: [lead_gen, local_service] }
+  - { id: OPS-05, area: operations, severity: medium, frequency: weekly, check: "Product catalog feed has no errors and prices match the site", how: "ads_catalog_get_diagnostics", fix: "Fix feed", requires: catalog }
+
+  # ---------------- Lifecycle
+  - { id: LIF-01, area: lifecycle, severity: high, frequency: weekly, check: "Abandoned cart / checkout / lead follow-up flow live and sending", how: "Flow stats last 7 days", fix: "Turn on; verify with test", requires: email }
+  - { id: LIF-02, area: lifecycle, severity: medium, frequency: monthly, check: "Post-purchase review request live", how: "Review platform", fix: "Enable review requests", models: [ecommerce, subscription, local_service] }
+  - { id: LIF-03, area: lifecycle, severity: medium, frequency: monthly, check: "Repeat purchase / win-back flow exists", how: "Flow list", fix: "Add win-back", models: [ecommerce, subscription] }
+
+  # ---------------- Compliance and brand safety
+  - { id: CMP-01, area: compliance, severity: blocker, frequency: onboarding, check: "Special ad category declared where required (credit, housing, employment, politics)", how: "Campaign settings", fix: "Declare category" }
+  - { id: CMP-02, area: compliance, severity: high, frequency: weekly, check: "No rejected ads left unresolved; account quality has no open violations", how: "Account quality", fix: "Edit and request review" }
+  - { id: CMP-03, area: compliance, severity: high, frequency: onboarding, check: "Claims, comparisons, testimonials and influencer disclosures follow local advertising code (e.g. ASCI in India)", how: "Review copy against compliance.md", fix: "Rewrite or add disclosure" }
+  - { id: CMP-04, area: compliance, severity: high, frequency: onboarding, check: "Health, finance, beauty-result or before/after claims reviewed against platform policy", how: "compliance.md", fix: "Remove or substantiate" }
+  - { id: CMP-05, area: compliance, severity: medium, frequency: monthly, check: "Impersonation check: no other page running ads with the brand's name or product photos", how: "ads_library_search for brand name", fix: "Report via brand rights tool" }
+  - { id: CMP-06, area: compliance, severity: medium, frequency: onboarding, check: "Customer data uploads (lists) have consent and are hashed", how: "Process check", fix: "Use platform hashing; record consent basis" }
+
+  # ---------------- Process
+  - { id: PRC-01, area: process, severity: high, frequency: weekly, check: "Daily status written on at least 5 of the last 7 days", how: "Decision log / status channel", fix: "Schedule daily check" }
+  - { id: PRC-02, area: process, severity: high, frequency: weekly, check: "Weekly review sent to owner with stage that broke and one fix", how: "Report archive", fix: "Use rhythm.md template" }
+  - { id: PRC-03, area: process, severity: medium, frequency: weekly, check: "Owner answered all pending approvals within one working day", how: "Approvals queue", fix: "Escalate" }
+  - { id: PRC-04, area: process, severity: medium, frequency: monthly, check: "Monthly true-profit review done and 3 tests chosen", how: "Monthly doc", fix: "Run monthly routine" }
+  - { id: PRC-05, area: process, severity: medium, frequency: onboarding, check: "Incident contacts known: who to call for billing, site down, account disabled", how: "Config people block", fix: "Fill contacts" }
+
+  # ---------------- CRO (mobile first). Site-ready gate = no open cro/site blockers and area score >= growth.thresholds.cro_score_min
+  - { id: CRO-01, area: cro, severity: blocker, frequency: monthly, check: "On a phone, the product, price and primary CTA are visible on the first screen of the landing page", how: "Phone screenshot of every ad landing page", fix: "Move price and CTA above the fold" }
+  - { id: CRO-02, area: cro, severity: blocker, frequency: monthly, check: "One primary CTA per page; it is the most visible element (size, contrast, thumb reach)", how: "Phone screenshot; squint test", fix: "Remove competing buttons; enlarge CTA; full-width on mobile" }
+  - { id: CRO-03, area: cro, severity: high, frequency: monthly, check: "Sticky add-to-cart / book / submit on mobile once the main CTA scrolls away", how: "Scroll the page on a phone", fix: "Add sticky CTA bar" }
+  - { id: CRO-04, area: cro, severity: high, frequency: monthly, check: "Body text at least 16px on mobile with strong contrast; CTA label readable at arm's length", how: "Inspect on phone", fix: "Raise font size and contrast" }
+  - { id: CRO-05, area: cro, severity: high, frequency: monthly, check: "The landing page repeats the ad's single proposition in its first line (message match)", how: "Open each ad, compare headline to first line on page", fix: "Match page headline to ad angle, or build angle-specific landing sections" }
+  - { id: CRO-06, area: cro, severity: high, frequency: monthly, check: "Proof near the CTA: star rating, review count, photo reviews or creator clips", how: "Phone screenshot", fix: "Add review summary and UGC block next to CTA" }
+  - { id: CRO-07, area: cro, severity: high, frequency: monthly, check: "Delivery time, returns/exchange and payment options (incl. COD if offered) stated before checkout", how: "Product page on phone", fix: "Add a 3-line trust strip under the CTA" }
+  - { id: CRO-08, area: cro, severity: high, frequency: monthly, check: "Size / fit / variant guidance on the page where a wrong choice is likely", how: "Product page", fix: "Add size guide and fit note at the variant picker", models: [ecommerce] }
+  - { id: CRO-09, area: cro, severity: high, frequency: monthly, check: "No blank sections, broken images, placeholder text or empty space that makes the page look broken", how: "Scroll whole page on a phone", fix: "Remove or fill" }
+  - { id: CRO-10, area: cro, severity: medium, frequency: monthly, check: "No pop-up covers the page in the first 10 seconds on mobile", how: "Fresh incognito visit", fix: "Delay or remove pop-up" }
+  - { id: CRO-11, area: cro, severity: medium, frequency: monthly, check: "Navigation gets to the hero product in one tap; no dead-end pages", how: "Tap through menu", fix: "Add direct link to hero product" }
+  - { id: CRO-12, area: cro, severity: medium, frequency: monthly, check: "Product media shows real details: close-ups, on-body/in-use, scale, video", how: "Gallery on phone", fix: "Add detail and in-use shots" }
+  - { id: CRO-13, area: cro, severity: high, frequency: monthly, check: "Checkout / form needs the fewest fields possible; no forced account creation", how: "Complete a test purchase or lead", fix: "Remove fields; enable guest checkout / one-tap" }
+  - { id: CRO-14, area: cro, severity: medium, frequency: monthly, check: "Session recordings reviewed this month: top 3 friction points listed with a fix each", how: "10+ mobile recordings in Clarity or similar", fix: "Watch and log" }
+  - { id: CRO-15, area: cro, severity: medium, frequency: monthly, check: "Add-to-cart (or form-start) rate measured and compared with last month", how: "Store analytics by device", fix: "Set up the funnel report" }
+  - { id: CRO-16, area: cro, severity: medium, frequency: onboarding, check: "At least 5 real people outside the team tried to buy on their phone and their feedback is logged", how: "Feedback log", fix: "Run 5 hallway tests" }
+  - { id: CRO-17, area: cro, severity: high, frequency: monthly, check: "App store listing: first screenshot states the proposition; rating shown", how: "Store page on phone", fix: "Redo screenshots", models: [app] }
+
+  # ---------------- Creators and content bank
+  - { id: CRT-01, area: creators, severity: blocker, frequency: weekly, check: "Every creator video running in ads has written ad rights valid today", how: "pmos.py creators (BLOCKER flags)", fix: "Pause the ad; renew or replace" }
+  - { id: CRT-02, area: creators, severity: high, frequency: weekly, check: "Creator tracker up to date: deal, cost, post date, views, 75% views, rights start/end", how: "creators.csv vs posts", fix: "Update tracker" }
+  - { id: CRT-03, area: creators, severity: high, frequency: onboarding, check: "Standard creator agreement covers usage rights, duration, partnership-ad permission, disclosure and raw files", how: "Template on file", fix: "Write one-page agreement" }
+  - { id: CRT-04, area: creators, severity: medium, frequency: weekly, check: "Rights expiring within 7 days have a renew or replace decision", how: "pmos.py creators", fix: "Renew or swap creative" }
+  - { id: CRT-05, area: creators, severity: medium, frequency: monthly, check: "Creators ranked by cost per 75% viewer; next month's seeding favours the top ones", how: "pmos.py creators rebook_first", fix: "Rebook top creators" }
+  - { id: CRT-06, area: creators, severity: medium, frequency: weekly, check: "Content bank: each asset tagged with angle, stage, format, rights expiry, and where it ran", how: "Content bank sheet", fix: "Tag assets" }
+
+  # ---------------- Audiences for retargeting
+  - { id: AUD-05, area: audiences, severity: high, frequency: onboarding, check: "Warm pools exist: 75% video viewers, IG/FB engagers, site visitors, add-to-cart non-buyers", how: "Custom audiences list", fix: "Create per references/audiences.md" }
+  - { id: AUD-06, area: audiences, severity: high, frequency: weekly, check: "Retargeting ads show a different angle than the video the pool already watched", how: "Map ad sets to pools and creatives", fix: "Rotate angles per pool" }
+  - { id: AUD-07, area: audiences, severity: medium, frequency: weekly, check: "Warm pool size tracked weekly and entered in growth.facts", how: "Audience sizes", fix: "Log sizes" }

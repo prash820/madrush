@@ -1,0 +1,158 @@
+
+brand:
+  name: Test Brand
+  slug: test-brand
+  site: thetest-brand.in
+  category: Full-grain leather sneakers, handmade in India
+  positioning: One quiet-luxury white leather sneaker you wear for years
+  currency: INR
+  timezone: Asia/Kolkata
+  visual:
+    colors: { bg: null, ink: null, accent: null }   
+    fonts: { heading: null, body: null }            
+
+business_model: ecommerce
+
+economics:
+  tax_included_in_price: true
+  tax_rate: 0.18
+  target_margin_after_ads: 0.20
+  ecommerce:
+    products:
+      - { name: Voyager (men's and women's), price: 5500, unit_cost_all_in: 2400, share_of_sales: 1.0 }  
+    avg_units_per_order: 1.0          
+    avg_discount_rate: null           
+    shipping_cost_per_order: 0        
+    return_rate: null                 
+    return_cost_per_order: null       
+    returned_goods_writeoff_rate: null
+    payment:
+      gateway_fee_rate: null          
+      cod_share: null                 
+      cod_fee_per_order: null
+      rto_rate: null
+      rto_cost_per_order: null
+    payback_basis: first_order
+
+guardrails:
+  daily_cap: 4000
+  monthly_budget: null                
+  target_cpa: 1800
+  max_single_charge: 15000            
+  platform_overspend: { meta: 0.75 }
+  kill_rules: { min_ctr: 0.01, min_impressions_for_ctr: 2000, max_frequency: 3.0, days_no_sale_escalate: 3 }
+
+measurement:
+  source_of_truth: store              
+  attribution_window: 7d_click_1d_view
+  attribution_lag_days: 2
+  judge_window_days: 7
+  tracking_status: degraded           
+  last_reconciled: 2026-11-27
+  reconcile_tolerance: 0.25
+
+exclusions:
+  customer_names: [Test Buyer]
+  emails: []
+  email_domains: []
+  order_tags: []
+  statuses: [cancelled, canceled, voided, test, refunded]
+  zero_value_orders: true
+  count_unit: units                   
+
+people:
+  owner: Owner
+  marketer: Performance marketer (external)
+  contacts: { billing: Owner, site: Owner, ad_platform_rep: null }
+approvals:
+  marketer_decides_alone:
+    - Pause, hold or scale using the traffic lights
+    - Write and launch new ads inside the creative rules
+    - Move budget between ad sets inside the 2,250 total
+    - Monday report
+  owner_must_approve:
+    - price, offer or discount
+    - budget above 2,250 total
+    - turning off any email flow
+    - new channel or billing change
+    - theme publish (always a duplicate-theme draft first)
+
+stack:
+  ads:
+    meta: { ad_account_id: "act_TEST", business_id: "biz_TEST", pixel_or_dataset_id: null, catalog_id: null }
+    google: { customer_id: null }     
+  store: { platform: shopify, handle: test.myshopify.com }
+  checkout: { provider: One-click checkout, hides_checkout_events: true }
+  crm_or_email: { platform: klaviyo } 
+  analytics: [shopify_analytics, clarity]
+  reviews: { platform: judge.me }
+  creative_tools: [shopos, sloosh, higgsfield]
+
+funnel:
+  tofu:
+    audiences: [MEN_METROS, WOMEN_METROS]
+    channels: [meta, google_free_listings, google_search, ai_answers]
+    watch: { cost_per_visit_max: 15, ctr_min: 0.01 }
+  mofu:
+    actions: [Retarget with reviews, Fix 1 page issue a week]
+    watch: { add_to_cart_rate_min: null }   
+  bofu:
+    actions: [Chase abandoned carts daily, Push the 10,000 his-and-hers pair]
+    watch: { cost_per_result_max: 1800 }
+  conversion_paths: [site_checkout]
+
+offers:
+  active:
+    - { name: His-and-hers pair, rule: "1 men's + 1 women's, 500 off each, free Clean kit", start: 2026-11-01, end: null }
+  rules:
+    - Free Clean kit is bundle-only, never with a single pair
+    - Diwali offer ended 15 Nov; never reference it
+
+growth:
+  operating_mode: solo
+  capital_tier: lean                  
+  monthly_marketing_budget: null      
+  stage_override: G4                  
+  budget_split: {}
+  thresholds: {}
+  facts:
+    as_of: 2026-12-11
+    cro_score: null                   
+    reviews_count: null
+    content_bank_with_rights: null    
+    creator_posts: null
+    warm_pool_size: null              
+    orders_last_30d: null
+    retargeting_mer_14d: null
+    prospecting_mer_14d: null
+
+creators:
+  default_deal: barter                
+  rights_months_default: 1            
+  rights_warning_days: 7
+  tiers: { nano: "1k-10k", micro: "10k-100k" }
+
+creative:
+  angles:
+    - { line: "Angle", proof: "Proof", best_for: both }
+    - { line: "Angle", proof: "Proof", best_for: retargeting }
+    - { line: "Angle", proof: "Proof", best_for: retargeting }
+    - { line: "Angle", proof: "Proof", best_for: retargeting }
+    - { line: "Angle", proof: "Proof", best_for: prospecting }
+    - { line: "Angle", proof: "Proof", best_for: both }
+  formats_that_converted: [one-sneaker product still, leather close-up, shoe shown from every angle and section, creator videos]
+  angles_to_test: [leather that softens, handmade in India, one pair for years, sizing guidance, craftsperson, aging comparison]
+  winning_formats: [one-sneaker product still, leather close-up]
+  banned_claims: ["12-hour comfort", "cost per wear every 6 months"]   
+  no_rights: [VID_NO_RIGHTS_1]
+  product_accuracy_rules:
+    - BRAND wordmark only on heel tab and tongue, never on the side panel
+    - Check every AI image against real product photos before use
+    - Apparel always on an Indian model
+  weekly_new_ads: 2
+
+compliance: { country: IN, special_ad_category: none, regulated_claims: [] }
+
+notes:
+  - Mobile is the primary surface; the problem is upstream of checkout (sessions not reaching cart)
+  - Search visitors convert ~8x social visitors

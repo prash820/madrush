@@ -1,0 +1,16 @@
+Copyright (c) 2026 StoryClicks Inc. All rights reserved.
+
+This source is made available for reference. No licence to use, copy, modify,
+merge, publish, distribute, sublicense or sell any part of it is granted
+without the prior written permission of StoryClicks Inc.
+
+Third-party components are under their own licences, which continue to apply:
+
+- PyYAML, bundled in source/bundle/server/lib/yaml, MIT License, see
+  source/bundle/server/lib/yaml/LICENSE.
+- The optional Marketing Skills add-on (not included in this repository) is
+  under the MIT License of its source. See THIRD_PARTY.md.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
