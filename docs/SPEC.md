@@ -1,6 +1,7 @@
 # MadRush — Product and Engineering Spec
 
-**Version:** 1.1 · **Date:** 28 December 2026 · **Status:** Builder-ready draft for review
+**Version:** 1.2 · **Date:** 28 December 2026 · **Status:** Builder-ready draft for review
+**Change in 1.2:** Kept v1.1's structure and merged three fixes from review. Added **A0**, an evidence gate: validate the engine's verdicts on real accounts before polishing the shell. Added a **Week-1 checkpoint**: put the product in front of 1-2 real agencies and have one run a real client before building the week-2 sellability work. Reframed **Product B as a demand-gated option, not an inevitable destination.** Why: v1.1 was a complete plan ahead of evidence; these force engine-correctness proof and real-agency contact before any scale work.
 **Change in 1.1:** Sequencing corrected after review — **Product A (MCP-native operator) ships first; Product B (standalone SaaS) is the expansion funded by A's revenue.** Added the A-vs-B decision (Section 1A), a ticket-ready P0-A two-week build list (Section 6), inference-cost economics, skills/IP boundary, and licensing stance; reframed gap G1; fixed the value metric. B's requirements are kept in full as the destination, resequenced — not cut.
 **One line:** MadRush is the performance-marketing decision engine that tells any founder or marketer exactly what to do next with their ad money — and, once approved, does it and proves it was done.
 
@@ -34,7 +35,7 @@ There are two different MadRush products in this spec. Version 1.0 quietly assum
 | Cost to build | Mostly built today (33 tools, per-customer links, metering); P0-A is ~two weeks | Quarters of work; Meta/Google app review; ongoing inference bill |
 | Monetization | Now — hosted connector, per-customer links, agency plans | Later — self-serve SaaS tiers |
 
-**Decision: ship A first.** It is most of the way built, it is the fastest path to paying agencies, and it matches the wedge — the gates are the moat, not the dashboard. **B is the expansion funded by A's revenue**, gated on paying customers, not built on spec. Build first-party ingestion only for sources host connectors cannot reach; everything else B needs (own ingestion, execution, web app, billing, inference) stays specified in Sections 6B–8 so the destination doesn't drift.
+**Decision: ship A first.** It is most of the way built, it is the fastest path to paying agencies, and it matches the wedge — the gates are the moat, not the dashboard. **B is the expansion funded by A's revenue**, gated on paying customers, not built on spec. **B is an option, not a foregone destination:** if A (agency-first, MCP-native) proves to be the whole business, B may never need to ship. Keep it fully specified so it stays coherent if demand proves it out, but let real agency demand — not this document — decide whether B gets built. Build first-party ingestion only for sources host connectors cannot reach; everything else B needs (own ingestion, execution, web app, billing, inference) stays specified in Sections 6B–8.
 
 Two consequences run through the rest of this spec:
 
@@ -158,10 +159,13 @@ P0-A goal: turn the existing 33-tool connector into something an agency can buy 
 
 | # | What | Why | Acceptance check |
 |---|---|---|---|
-| A1 | **Fix tool annotations.** `lights`, `ads`, `pacing`, `change_check`, `audit_template` are pure reads that compute verdicts — declare them read-only so they stop prompting for approval. Audit all 33 tools' declared vs actual side effects; CI test fails a "read-only" tool that writes (Section 10) | G6: approval prompts that don't match reality train users to click through — friction now, false safety later. This is an afternoon, not a project: do it first | In Manual mode, a full daily run (`due` → `lights` → `ads` → `pacing`) prompts zero times for reads; every write tool still prompts; annotation CI test green |
+| A0 | **Validate the engine's verdicts on real accounts (evidence gate).** Run `lights`/`econ`/`ads` over real historical accounts (the `backtests` set, plus 2-3 live agency accounts with permission) and reconcile each verdict against what actually happened. Record hit/miss per verdict type; fix or explicitly caveat any rule that misfires, before any shell polish | The moat is the gates being *right*. A wrong verdict on a real account plus polished onboarding is worse than no product, and nobody has checked the engine against real outcomes yet. Do this before building the shell around it | On ≥3 real accounts, every `lights`/`ads`/`econ` verdict is reconciled against the actual outcome; misfires are fixed or caveated; a one-page accuracy note exists (verdict type → hit rate → known failure modes) |
+| A1 | **Fix tool annotations.** `lights`, `ads`, `pacing`, `change_check`, `audit_template` are pure reads that compute verdicts — declare them read-only so they stop prompting for approval. Audit all 33 tools' declared vs actual side effects; CI test fails a "read-only" tool that writes (Section 10) | G6: approval prompts that don't match reality train users to click through — friction now, false safety later. This is an afternoon, not a project: do it first among the build items (A0 runs in parallel as the evidence gate) | In Manual mode, a full daily run (`due` → `lights` → `ads` → `pacing`) prompts zero times for reads; every write tool still prompts; annotation CI test green |
 | A2 | **Finish onboarding.** Brand creation, workspace name, and folder storage actually complete; `setup_status` returns a resumable checklist instead of a dead end. Guided first-brand flow in-conversation: name → template/economics → `validate` → first `lights` run | G8: live check showed 0 brands, name unset, folder not stored — the first failure a new user hits is setup, not engine quality | Fresh workspace → first decision with evidence in one session, unaided; `setup_status` shows brand ≥ 1, name set, folder stored; abandoning mid-setup resumes from the checklist |
 | A3 | **Row contracts + freshness for host connectors.** Publish the exact row schema each analysis tool accepts (fields, units, currency, timezone, window); validate on entry and reject/caveat malformed, partial, or stale rows with structured errors (`STALE_DATA`, `MISSING_INPUT`); every verdict carries `data_as_of` and source | G1-under-A: orchestrating host connectors is the architecture, but garbage rows in = confident wrong verdicts out. This is A's substitute for owning ingestion | Feeding stale (>26h ads data), partial, or wrong-currency rows produces a caveat/refusal, never a naked verdict; 100% of decision outputs show freshness + source |
 | A4 | **Approval UX friction reduction.** One approval card format in Claude: what changes, before → after, money impact, evidence, expiry, Approve / Edit / Reject. Bulk-approve low-risk batches under a total money-impact cap; 48h expiry; stale evidence forces re-run. Manual execution stays: approval → step-by-step instructions → "mark done" → read-back check via host connector where possible | Approvals are the product's trust surface; today every tool prompts (A1) and the card format is unspecified. Verification of manual edits is the loop-closer A can ship without execution APIs | An approver can decide from the card alone, without scrolling the chat; expired/stale approvals cannot be approved; "mark done" triggers a verification result or a named mismatch |
+
+> **Checkpoint — do not start Week 2 until this is true.** A0 passes (engine verdicts reconcile on real accounts) and A1–A4 are live; then **put the product in front of 1–2 real agencies and have one run a real client through it.** Week 2 (A5–A8) is "sellable at scale" work — housekeeping, health, hosting, billing — only worth building once a real agency has said the Week-1 product is worth paying for. Their reaction reorders everything below. If no agency bites, the gap is positioning or the engine, not the shell; fix that before building more shell.
 
 ### Week 2 — Make it operable and sellable
 
@@ -177,7 +181,7 @@ P0-A goal: turn the existing 33-tool connector into something an agency can buy 
 
 ## 6B. Expansion — Product B (standalone SaaS), gated on A revenue
 
-Everything in Sections 6.1–6.8 was P0 in v1.0. It is now the **Product B expansion**: own web app, own OAuth ingestion, own execution, own billing, own inference. **Gate: A has paying agencies and revenue to fund it** — plus Meta/Google app review timelines and the inference-cost line (Sections 12, 17) explicitly budgeted. The requirements below are unchanged; they are the destination ("everyone can just use it"), resequenced. Build first-party ingestion only for sources host connectors cannot reach, even inside B.
+Everything in Sections 6.1–6.8 was P0 in v1.0. It is now the **Product B expansion**: own web app, own OAuth ingestion, own execution, own billing, own inference. **Gate: A has paying agencies and revenue to fund it** — plus Meta/Google app review timelines and the inference-cost line (Sections 12, 17) explicitly budgeted. The requirements below are unchanged; they are the **option** ("everyone can just use it"), demand-gated and resequenced — not an inevitability. Build first-party ingestion only for sources host connectors cannot reach, even inside B.
 
 B goal: a non-marketer founder goes from sign-up to first trustworthy decision in **10 minutes**, with no other connector required.
 
@@ -357,7 +361,7 @@ Rules: evidence snapshots are immutable (a decision shows the data it was made o
 
 ### P0-A exits when (Product A sellable)
 
-- Items A1–A9 each pass their acceptance check (Section 6). In particular: read tools never prompt; a fresh workspace reaches first decision unaided; stale/partial host-connector rows caveat or refuse; only one canonical connector exists; a paying agency is onboarded on its own scoped link with metering, following only the quickstart.
+- Items A0–A9 each pass their acceptance check (Section 6). In particular: the engine's verdicts were reconciled against real outcomes (A0) before any shell polish; the Week-1 checkpoint cleared — at least one real agency ran a real client through the Week-1 product before Week-2 build began; read tools never prompt; a fresh workspace reaches first decision unaided; stale/partial host-connector rows caveat or refuse; only one canonical connector exists; a paying agency is onboarded on its own scoped link with metering, following only the quickstart.
 
 ### Expansion B (6B) exits when
 
@@ -386,12 +390,12 @@ Rules: evidence snapshots are immutable (a decision shows the data it was made o
 
 | Phase | Theme | Indicative scope |
 |---|---|---|
-| **P0-A (~2 weeks)** | **Product A sellable** | Annotations fix, onboarding completion, row contracts/freshness, approval UX, housekeeping, health/export/restore, duplicate cleanup, per-customer links + metering/billing, agency quickstart (Section 6) |
+| **P0-A (~2 weeks)** | **Product A sellable** | Engine-verdict validation on real accounts (A0), annotations fix, onboarding completion, row contracts/freshness, approval UX → **week-1 checkpoint with 1–2 real agencies** → housekeeping, health/export/restore, duplicate cleanup, per-customer links + metering/billing, agency quickstart (Section 6) |
 | **Expansion B (gated on A revenue)** | **Usable by everyone** | Own web app, OAuth ingestion (only where host connectors can't reach), templates, billing, own inference with cost line (Section 6B) |
 | P1 | Closed loop | Execution + guardrails + verification, scheduling/alerts, reconcile depth, creative pipeline, roles/audit |
 | P2 | Platform | Playbook marketplace (MadRush/author-owned only), benchmarks, agency white-label, public API/webhooks, more sources |
 
-Sequence: A1 (annotations) first — it is an afternoon and unblocks daily use. Then onboarding and row contracts (first trustworthy value), then operability and billing. B does not start until A has paying agencies; P1 execution does not start until manual-edit verification (A4) is proven — automating an unverified loop scales mistakes.
+Sequence: A0 (validate the engine's verdicts on real accounts) is the evidence gate — run it alongside A1 (annotations, an afternoon, unblocks daily use). Then A2 onboarding and A3 row contracts (first trustworthy value). **Checkpoint: put A1–A4 in front of 1–2 real agencies and have one run a real client before building A5–A8** — the week-2 sellability work is only justified once an agency wants to buy. B does not start until A has paying agencies; P1 execution does not start until manual-edit verification (A4) is proven — automating an unverified loop scales mistakes.
 
 ## 16. Success metrics
 
@@ -446,4 +450,4 @@ Proposed targets to validate, not current results:
 
 ---
 
-*Grounding: current-state facts are from the MadRush connector review of 27 December 2026 (33 tools, Layer 1 hosted / Layer 2 self-hosted, manual execution by design, and the eight gaps in Section 4.2). v1.1 sequencing, the A-vs-B fork, inference-cost and skills/IP points follow Claude's review of v1.0 on 27 December 2026, accepted by Prashanth. Targets, pricing structure, and sequencing are proposals for decision, not measured results.*
+*Grounding: current-state facts are from the MadRush connector review of 27 December 2026 (33 tools, Layer 1 hosted / Layer 2 self-hosted, manual execution by design, and the eight gaps in Section 4.2). v1.1 sequencing, the A-vs-B fork, inference-cost and skills/IP points follow Claude's review of v1.0 on 27 December 2026, accepted by Prashanth. v1.2 adds the A0 evidence gate, the Week-1 agency checkpoint, and the B-as-option reframe, from Claude's review of v1.1 on 27 December 2026, accepted by Prashanth. Targets, pricing structure, and sequencing are proposals for decision, not measured results.*
