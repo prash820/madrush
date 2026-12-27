@@ -1,6 +1,7 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="MADRUSH — give it a brand, it runs the marketing" width="880">
+  <a href="assets/demo.mp4"><img src="assets/demo.gif" alt="MADRUSH — give it a brand, it runs the marketing" width="880"></a>
 </p>
+<p align="center"><sub>↑ a loop. <a href="assets/demo.mp4">Crisp MP4</a> · <a href="assets/banner.svg">static banner</a></sub></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/python-3.8+-0B0B0C?style=flat-square" alt="Python 3.8+">
