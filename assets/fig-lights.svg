@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 168" width="880" height="168" role="img" aria-label="The five lights: scale and keep are go, hold and wait are watch, pause is stop.">
+  <defs>
+    <style>
+      .mono { font-family: 'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace; }
+      .disp { font-family: 'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="880" height="168" fill="#0B0B0C"/>
+  <rect x="1" y="1" width="878" height="166" fill="none" stroke="#26282A" stroke-width="2"/>
+
+  <!-- eyebrow with the one yellow block -->
+  <rect x="40" y="35" width="13" height="13" fill="#FFE600"/>
+  <text x="63" y="46" class="mono" font-size="13" letter-spacing="4" fill="#55585C">THE FIVE LIGHTS</text>
+  <text x="840" y="46" text-anchor="end" class="mono" font-size="13" letter-spacing="2" fill="#85888C">A WORD IS ALWAYS NEXT TO THE DOT</text>
+
+  <!-- chips -->
+  <!-- SCALE -->
+  <g>
+    <circle cx="52" cy="98" r="7" fill="#0A7A3D"/>
+    <text x="70" y="104" class="disp" font-size="20" fill="#F6F6F4">SCALE</text>
+    <text x="52" y="132" class="mono" font-size="11" fill="#85888C">raise budget</text>
+    <text x="52" y="148" class="mono" font-size="10" fill="#55585C">proven, under target</text>
+  </g>
+  <!-- KEEP -->
+  <g>
+    <circle cx="232" cy="98" r="7" fill="#0A7A3D"/>
+    <text x="250" y="104" class="disp" font-size="20" fill="#F6F6F4">KEEP</text>
+    <text x="232" y="132" class="mono" font-size="11" fill="#85888C">leave it running</text>
+    <text x="232" y="148" class="mono" font-size="10" fill="#55585C">working, no change</text>
+  </g>
+  <!-- HOLD -->
+  <g>
+    <circle cx="412" cy="98" r="7" fill="#85888C"/>
+    <text x="430" y="104" class="disp" font-size="20" fill="#F6F6F4">HOLD</text>
+    <text x="412" y="132" class="mono" font-size="11" fill="#85888C">watch, no move</text>
+    <text x="412" y="148" class="mono" font-size="10" fill="#55585C">close but unproven</text>
+  </g>
+  <!-- PAUSE -->
+  <g>
+    <circle cx="592" cy="98" r="7" fill="#B3261E"/>
+    <text x="610" y="104" class="disp" font-size="20" fill="#F6F6F4">PAUSE</text>
+    <text x="592" y="132" class="mono" font-size="11" fill="#85888C">stop the spend</text>
+    <text x="592" y="148" class="mono" font-size="10" fill="#55585C">over break-even</text>
+  </g>
+  <!-- WAIT -->
+  <g>
+    <circle cx="772" cy="98" r="7" fill="#85888C"/>
+    <text x="790" y="104" class="disp" font-size="20" fill="#F6F6F4">WAIT</text>
+    <text x="772" y="132" class="mono" font-size="11" fill="#85888C">not enough yet</text>
+    <text x="772" y="148" class="mono" font-size="10" fill="#55585C">too few results</text>
+  </g>
+</svg>

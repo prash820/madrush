@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 238" width="880" height="238" role="img" aria-label="The growth ladder: Foundation, Proof, Audience, Convert, Scale. Each step has its own gate.">
+  <defs>
+    <style>
+      .mono { font-family: 'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace; }
+      .disp { font-family: 'Archivo','Arial Black','Helvetica Neue',Arial,sans-serif; font-weight: 800; }
+    </style>
+  </defs>
+
+  <rect width="880" height="238" fill="#0B0B0C"/>
+  <rect x="1" y="1" width="878" height="236" fill="none" stroke="#26282A" stroke-width="2"/>
+
+  <!-- eyebrow -->
+  <text x="40" y="44" class="mono" font-size="13" letter-spacing="4" fill="#55585C">THE GROWTH LADDER</text>
+  <text x="840" y="44" text-anchor="end" class="mono" font-size="13" letter-spacing="2" fill="#85888C">EACH STEP UNLOCKS THE NEXT</text>
+
+  <!-- floor -->
+  <line x1="40" y1="206" x2="840" y2="206" stroke="#26282A" stroke-width="1.5"/>
+
+  <!-- G1 Foundation -->
+  <text x="48" y="160" class="mono" font-size="10" fill="#55585C">G1</text>
+  <text x="48" y="178" class="disp" font-size="15" fill="#F6F6F4">Foundation</text>
+  <rect x="40" y="182" width="148" height="24" fill="#121315" stroke="#2E3033" stroke-width="1.5"/>
+  <text x="50" y="198" class="mono" font-size="10" fill="#85888C">angles + economics</text>
+
+  <!-- G2 Proof -->
+  <text x="211" y="136" class="mono" font-size="10" fill="#55585C">G2</text>
+  <text x="211" y="154" class="disp" font-size="15" fill="#F6F6F4">Proof</text>
+  <rect x="203" y="158" width="148" height="48" fill="#121315" stroke="#2E3033" stroke-width="1.5"/>
+  <text x="213" y="174" class="mono" font-size="10" fill="#85888C">creators + content</text>
+
+  <!-- G3 Audience -->
+  <text x="374" y="112" class="mono" font-size="10" fill="#55585C">G3</text>
+  <text x="374" y="130" class="disp" font-size="15" fill="#F6F6F4">Audience</text>
+  <rect x="366" y="134" width="148" height="72" fill="#121315" stroke="#2E3033" stroke-width="1.5"/>
+  <text x="376" y="150" class="mono" font-size="10" fill="#85888C">video reach + pools</text>
+
+  <!-- G4 Convert -->
+  <text x="537" y="88" class="mono" font-size="10" fill="#55585C">G4</text>
+  <text x="537" y="106" class="disp" font-size="15" fill="#F6F6F4">Convert</text>
+  <rect x="529" y="110" width="148" height="96" fill="#121315" stroke="#2E3033" stroke-width="1.5"/>
+  <text x="539" y="126" class="mono" font-size="10" fill="#85888C">single-angle retarget</text>
+
+  <!-- G5 Scale (the one yellow block) -->
+  <text x="700" y="64" class="mono" font-size="10" fill="#55585C">G5</text>
+  <text x="700" y="82" class="disp" font-size="15" fill="#FFE600">Scale</text>
+  <rect x="692" y="86" width="148" height="120" fill="#FFE600"/>
+  <text x="702" y="102" class="mono" font-size="10" font-weight="700" fill="#0B0B0C">spend the winners</text>
+</svg>

@@ -24,6 +24,8 @@ It ships two ways:
 - a **Claude desktop extension** — a local MCP server that does every calculation on your machine, and
 - a **skill** — the method Claude follows: the gates, the growth ladder, the routines, the reports.
 
+<p align="center"><img src="assets/fig-flow.svg" alt="How it works: one brand file in, decisions out — brand.yaml, econ, lights, approvals, log" width="880"></p>
+
 ## What it does
 
 | | |
@@ -33,7 +35,14 @@ It ships two ways:
 | **Lights** | Scale / pause / hold per ad set, with the store (not the ad platform) counting sales. |
 | **Change control** | A raise above 20%, a second change inside 72 hours, or going over the cap is blocked or sent for sign-off. |
 | **One method, three sizes** | The brand file decides: solo founder, agency, or enterprise team with units and roles. No mode switch. |
-| **The growth ladder** | Foundation → Proof → Audience → Convert → Scale, each with its own gate. |
+
+<p align="center"><img src="assets/fig-lights.svg" alt="The five lights: scale and keep are go, hold and wait are watch, pause is stop" width="880"></p>
+
+## The growth ladder
+
+You climb it, you do not leap. Each stage has a gate the brand clears before the next one opens, so no budget goes into scale before the proof and the audience are there.
+
+<p align="center"><img src="assets/fig-ladder.svg" alt="The growth ladder: Foundation, Proof, Audience, Convert, Scale, each with its own gate" width="880"></p>
 
 ## Layout
 
