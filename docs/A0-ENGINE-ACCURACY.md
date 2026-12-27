@@ -5,7 +5,8 @@ engine give *correct* verdicts on real accounts before we polish the shell aroun
 
 **Verdict: PAUSE is validated strongly; SCALE/KEEP is unproven on the data we have and is
 the thing to fix and to get more accounts for.** A0 is **1 of 3 accounts done**; two more
-real accounts are needed to clear the gate.
+real accounts are needed to clear the gate. **Fix #1 (KEEP worst-case gate) has landed; the
+SCALE saturation guard is held for a second account.**
 
 ## Method
 
@@ -32,6 +33,9 @@ real accounts are needed to clear the gate.
 
 Plus 32 "too new" and 97 "wait" daily calls: the low-volume discipline fires correctly and
 does not jump to PAUSE/SCALE before its thresholds are met.
+
+**After fix #1 (below): the one genuine KEEP miss reclassifies to HOLD ("not proven, watch");
+KEEP clean misses go to zero; PAUSE stays 13/13 and SCALE is unchanged. Raw hit 76% → 87%.**
 
 ## What holds
 
@@ -62,14 +66,20 @@ persist as spend continues.** Saturation, not a math error.
 Grounded in the `lights()` decision branch (`source/bundle/server/pmos.py`, the SCALE/KEEP/HOLD
 block):
 
-1. **KEEP ignores its own worst case.** SCALE already requires the pessimistic bound
-   (`cpa_worst`) to be at/under BE; KEEP fires on the point estimate alone, even when the worst
-   case is above BE. Fix: when cost is under BE but `cpa_worst > be`, downgrade to HOLD or
-   "keep, unproven" rather than a confident KEEP. Would have caught the cold-prospecting miss.
-2. **SCALE has no saturation guard.** The warm-pool SCALE passed the statistical gate yet
-   fatigued. Fix: block or downgrade SCALE when frequency is already climbing or the audience
-   is a warm/retargeting pool near saturation. `frequency` is in the row data; audience type is
-   in the brand file.
+1. **KEEP ignored its own worst case — FIXED (this pass).** SCALE already requires the
+   pessimistic bound (`cpa_worst`) to be at/under BE; KEEP fired on the point estimate alone.
+   Fix, scoped to avoid changing the deliberate "cheap-but-unproven stays KEEP" design: a KEEP
+   in the **marginal zone** (cost above the scale line but under BE) whose worst case clears BE
+   is downgraded to HOLD ("not proven, hold and watch"); a comfortably cheap set (cost at/under
+   the scale line) still KEEPs even when unproven. Effect on this account: the one genuine KEEP
+   miss became a HOLD, KEEP clean misses went to zero, PAUSE stayed 13/13, SCALE unchanged, and
+   all 111 engine tests pass (new regression test `test_marginal_keep_not_proven_downgrades_to_hold`
+   plus the preserved lucky-sale KEEP).
+2. **SCALE has no saturation guard — OPEN (held for a 2nd account).** The warm-pool SCALE passed
+   the statistical gate yet fatigued. Candidate fix: block or downgrade SCALE when frequency is
+   already climbing or the audience is a warm/retargeting pool near saturation (`frequency` is in
+   the row data; audience type is in the brand file). Held deliberately: tuning a saturation rule
+   on a single warm pool risks overfitting, so this waits until a second real account.
 
 ## Next
 

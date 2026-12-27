@@ -125,6 +125,16 @@ def test_one_lucky_sale_is_not_scale():
     assert action(r, "A")["action"] == "KEEP"
 
 
+def test_marginal_keep_not_proven_downgrades_to_hold():
+    # Cost under break-even (2000) but above the scale line (1800) and not proven:
+    # worst case (3135) clears break-even, so hold and watch, not a confident KEEP.
+    a = action(pmos.lights(cfg(), [row("A", 6000, 3)]), "A")
+    assert a["action"] == "HOLD", a
+    assert "not proven" in a["why"]
+    # A comfortably cheap but unproven set (at/under the scale line) still KEEPs.
+    assert action(pmos.lights(cfg(), [row("A", 1500, 1)]), "A")["action"] == "KEEP"
+
+
 def test_proven_winner_scales():
     r = pmos.lights(cfg(), [row("A", 9000, 6)])
     assert action(r, "A")["action"] == "SCALE"

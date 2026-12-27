@@ -1157,6 +1157,15 @@ def lights(cfg, rows, tracking=None, as_of=None, platform=None, store_rows=None)
             action = "SCALE"
             why = (f"cost {cpa:.0f} under target {target:.0f}, and {d['scale_confidence']:.0%} sure it is under "
                    f"break-even (worst case {cpa_worst:.0f}); raise budget max {d['scale_step_max']:.0%}")
+        elif cpa <= be and cpa > target and cpa_worst > be:
+            # Under break-even on the point estimate, but close to it (above the scale line)
+            # and not proven: the worst case clears break-even. Hold and watch, do not bless
+            # it as a confident KEEP. A comfortably cheap set (cpa at/under the scale line)
+            # still KEEPs even when unproven.
+            action = "HOLD"
+            why = (f"cost {cpa:.0f} is under break-even {be:.0f} but close to it and not proven "
+                   f"({k} {e['result']}s, worst case {cpa_worst:.0f} over break-even); "
+                   f"hold and watch, no budget increase")
         elif cpa <= be:
             action = "KEEP"
             why = (f"cost {cpa:.0f} is under break-even but not proven yet "

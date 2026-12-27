@@ -153,7 +153,10 @@ async def run():
             e, t = await call("due", slug="acme", format="json", last={"audit": str(__import__("datetime").date.today())})
             check("due takes last run dates kept by the client", not e and [i["due"] for i in __import__("json").loads(t)[0]["items"] if i["task"] == "audit"] == [False], t)
             e, t = await call("lights", slug="acme", adsets=ADSETS, as_of="2026-12-09")
-            check("lights blocked by unknown tracking", not e and "VERIFY TRACKING" in t or "WAIT" in t or "KEEP" in t, t)
+            # unknown tracking never lets a bare money move (SCALE/PAUSE) through; a safe
+            # action (VERIFY TRACKING / WAIT / KEEP / HOLD) is shown instead.
+            check("lights blocked by unknown tracking",
+                  not e and ("VERIFY TRACKING" in t or "WAIT" in t or "KEEP" in t or "HOLD" in t), t)
             e, t = await call("reconcile", slug="acme", orders=ORDERS, platform_purchases=2, spend=5000)
             check("reconcile excludes test buyer", not e and '"clean_orders": 3' in t, t)
             e, t = await call("validate", slug="acme")
